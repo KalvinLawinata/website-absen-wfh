@@ -1,0 +1,9 @@
+{
+  "name": "dexa-wfh-microservices",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix employee-service install && npm --prefix auth-service install && npm --prefix attendance-service install && npm --prefix api-gateway install && npm --prefix frontend install",
+    "dev": "concurrently -n employee,auth,attendance,gateway,frontend -c blue,magenta,yellow,green,cyan \"npm --prefix employee-service run start:dev\" \"npm --prefix auth-service run start:dev\" \"npm --prefix attendance-service run start:dev\" \"npm --prefix api-gateway run start:dev\" \"npm --prefix frontend run dev\""
+  },
+  "devDependencies": { "concurrently": "^8.2.2" }
+}
