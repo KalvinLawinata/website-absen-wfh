@@ -93,31 +93,7 @@ Frontend (React) ───────────────► API Gateway �
 | GET | /attendance/me | karyawan |
 | GET | /attendance?from=&to=&employeeId= | admin (view only) |
 
-## Keputusan desain
 
-- **Database per service.** Tidak ada foreign key antara absensi dan karyawan. Untuk rekap admin, gateway mengambil data absensi lalu menggabungkan nama karyawan dari employee-service.
-- **Verifikasi token terpusat.** Gateway tidak memeriksa JWT sendiri, tetapi bertanya ke auth-service, sehingga kunci rahasia hanya ada di satu tempat.
-- **Foto disimpan di gateway** (`api-gateway/uploads`), sedangkan database hanya menyimpan alamat file.
-- **Menghapus karyawan** dilakukan berurutan oleh gateway: hapus karyawan, hapus absensinya, lalu hapus file fotonya.
-
-## Keterbatasan dan rencana pengembangan
-
-- Struktur tabel dibuat otomatis (`synchronize: true`). Untuk production sebaiknya memakai migration.
-- Penghapusan karyawan dan absensinya tidak atomik antar service. Jika service absensi mati saat penghapusan, data absensi tersisa. Pendekatan yang lebih kuat adalah event dengan message broker.
-- Belum ada test otomatis dan belum ada Docker Compose.
-- Token disimpan di localStorage. Cookie httpOnly lebih aman.
-- Zona waktu mengikuti zona waktu server.
-
-## Masalah umum
-
-| Gejala | Penyebab | Solusi |
-|---|---|---|
-| `ECONNREFUSED 127.0.0.1:3306` | MySQL belum berjalan | Nyalakan MySQL |
-| `Unknown database` | Database belum dibuat | Jalankan `schema.sql` |
-| Respons 503 | Salah satu service mati | Periksa terminal tiap service |
-| `EADDRINUSE` | Port sudah dipakai | Tutup proses lama |
-
-## Catatan pengerjaan
 
 <!-- Isi bagian ini dengan kata-kata Anda sendiri dan sesuai kenyataan. Contoh (hanya pakai jika benar):
 Saya menggunakan asisten AI (Claude) untuk menyusun kerangka awal dan membantu memahami konsep NestJS dan microservices. Fitur check out, penghapusan karyawan beserta data absensinya, dan perbaikan bug integrasi saya kerjakan dan uji sendiri. -->
